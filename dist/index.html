@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Номери запитань за варіантом</title>
+<title>Завдання колоквіуму за варіантом</title>
 <style>
   :root {
     --bg: #fbfbf8;
@@ -37,7 +37,9 @@
     margin: 0 auto;
     padding: 3rem 1.25rem;
   }
-  h1 { font-size: 1.4rem; font-weight: normal; margin: 0 0 1.5rem; }
+  h1 { font-size: 1.4rem; font-weight: normal; margin: 0 0 2rem; }
+  h2 { font-size: 1.15rem; font-weight: normal; margin: 0 0 1rem; }
+  section + section { margin-top: 3rem; }
   label { display: block; color: var(--muted); margin-bottom: .4rem; }
   input {
     width: 100%;
@@ -52,30 +54,47 @@
   input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   .error { color: var(--error); min-height: 1.5em; margin: .4rem 0 1rem; font-size: .95rem; }
   table { width: 100%; border-collapse: collapse; }
-  td { padding: .7rem 0; border-top: 1px solid var(--line); }
+  td { padding: .7rem 0; border-top: 1px solid var(--line); vertical-align: top; }
   td.tasks {
     text-align: right;
     font-size: 1.4rem;
     font-variant-numeric: tabular-nums;
     color: var(--accent);
   }
-  footer { margin-top: 2rem; color: var(--muted); font-size: .85rem; }
+  .note { display: block; color: var(--muted); font-size: .85rem; margin-top: .2rem; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Номери запитань за варіантом</h1>
+  <h1>Завдання колоквіуму за варіантом</h1>
 
-  <label for="k">Номер варіанту (1–100)</label>
-  <input id="k" type="number" inputmode="numeric" min="1" max="100" step="1" autofocus>
-  <p class="error" id="error" role="alert"></p>
+  <section id="c1">
+    <h2>Колоквіум 1</h2>
+    <label for="k1">Номер варіанту (1–100)</label>
+    <input id="k1" type="number" inputmode="numeric" min="1" max="100" step="1" autofocus>
+    <p class="error" role="alert"></p>
+    <table aria-live="polite">
+      <tr><td>Nivel 1</td><td class="tasks">–</td></tr>
+      <tr><td>Nivel 2</td><td class="tasks">–</td></tr>
+      <tr><td>Nivel 3</td><td class="tasks">–</td></tr>
+      <tr><td>Nivel 4</td><td class="tasks">–</td></tr>
+    </table>
+  </section>
 
-  <table aria-live="polite">
-    <tr><td>Nivel 1</td><td class="tasks" id="n1">–</td></tr>
-    <tr><td>Nivel 2</td><td class="tasks" id="n2">–</td></tr>
-    <tr><td>Nivel 3</td><td class="tasks" id="n3">–</td></tr>
-    <tr><td>Nivel 4</td><td class="tasks" id="n4">–</td></tr>
-  </table>
+  <section id="c2">
+    <h2>Колоквіум 2</h2>
+    <p class="note" style="margin: -.6rem 0 1rem">Максимальна оцінка: 🇪🇦 71–80, 🇵🇷 91–100.</p>
+    <label for="k2">Номер варіанту (1–100)</label>
+    <input id="k2" type="number" inputmode="numeric" min="1" max="100" step="1">
+    <p class="error" role="alert"></p>
+    <table aria-live="polite">
+      <tr><td>Nivel 1</td><td class="tasks">–</td></tr>
+      <tr><td>Nivel 2</td><td class="tasks">–</td></tr>
+      <tr><td>Nivel 3</td><td class="tasks">–</td></tr>
+      <tr><td>Nivel 4<span class="note">Тільки 🇪🇦 пишуть формулювання, а 🇦🇷 повне доведення.</span></td><td class="tasks">–</td></tr>
+    </table>
+  </section>
 
   <footer>a mod* b — залишок від ділення a на b, але якщо він дорівнює 0, то результат b.</footer>
 </main>
@@ -86,35 +105,52 @@
     return r === 0 ? b : r;
   }
 
-  const input = document.getElementById("k");
-  const error = document.getElementById("error");
-  const out = ["n1", "n2", "n3", "n4"].map(id => document.getElementById(id));
-
-  function show(values) {
-    values.forEach((v, i) => { out[i].textContent = v; });
-  }
-
-  function update() {
-    const raw = input.value.trim();
-    if (raw === "") { error.textContent = ""; show(["–", "–", "–", "–"]); return; }
-
-    const k = Number(raw);
-    if (!Number.isInteger(k) || k < 1 || k > 100) {
-      error.textContent = "Введіть ціле число від 1 до 100.";
-      show(["–", "–", "–", "–"]);
-      return;
+  const colloquia = [
+    {
+      section: "c1",
+      valid: k => k >= 1 && k <= 100,
+      message: "Введіть ціле число від 1 до 100.",
+      tasks: k => [
+        modStar(k, 23) + ", " + modStar(k + 12, 23),
+        modStar(k, 9) + ", " + modStar(k + 5, 9),
+        modStar(k, 7),
+        modStar(k, 4)
+      ]
+    },
+    {
+      section: "c2",
+      valid: k => k >= 1 && k <= 100,
+      message: "Введіть ціле число від 1 до 100.",
+      tasks: k => [
+        modStar(k, 37) + ", " + modStar(k + 19, 37),
+        modStar(k, 16) + ", " + modStar(k + 9, 16),
+        modStar(k, 11),
+        modStar(k, 6)
+      ]
     }
+  ];
 
-    error.textContent = "";
-    show([
-      modStar(k, 23) + ", " + modStar(k + 12, 23),
-      modStar(k, 9) + ", " + modStar(k + 5, 9),
-      modStar(k, 7),
-      modStar(k, 4)
-    ]);
-  }
+  colloquia.forEach(c => {
+    const root = document.getElementById(c.section);
+    const input = root.querySelector("input");
+    const error = root.querySelector(".error");
+    const out = root.querySelectorAll("td.tasks");
+    const show = values => values.forEach((v, i) => { out[i].textContent = v; });
+    const blank = ["–", "–", "–", "–"];
 
-  input.addEventListener("input", update);
+    input.addEventListener("input", () => {
+      const raw = input.value.trim();
+      if (raw === "") { error.textContent = ""; show(blank); return; }
+      const k = Number(raw);
+      if (!Number.isInteger(k) || !c.valid(k)) {
+        error.textContent = c.message;
+        show(blank);
+        return;
+      }
+      error.textContent = "";
+      show(c.tasks(k));
+    });
+  });
 </script>
 </body>
 </html>
