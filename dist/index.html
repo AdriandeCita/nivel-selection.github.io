@@ -96,6 +96,20 @@
     </table>
   </section>
 
+  <section id="c3">
+    <h2>Практична частина</h2>
+    <p class="note" style="margin: -.6rem 0 1rem">Максимальна оцінка: 🇪🇦 71–80.</p>
+    <label for="k3">Номер варіанту (1–100)</label>
+    <input id="k3" type="number" inputmode="numeric" min="1" max="100" step="1">
+    <p class="error" role="alert"></p>
+    <table aria-live="polite">
+      <tr><td>Завдання 1</td><td class="tasks">–</td></tr>
+      <tr><td>Завдання 2</td><td class="tasks">–</td></tr>
+      <tr><td>Завдання 3</td><td class="tasks">–</td></tr>
+      <tr><td>Завдання 4</td><td class="tasks">–</td></tr>
+    </table>
+  </section>
+
   <footer>a mod* b — залишок від ділення a на b, але якщо він дорівнює 0, то результат b.</footer>
 </main>
 
@@ -126,6 +140,17 @@
         modStar(k, 16) + ", " + modStar(k + 9, 16),
         modStar(k, 11),
         modStar(k, 6)
+      ]
+    },
+    {
+      section: "c3",
+      valid: k => k >= 1 && k <= 100,
+      message: "Введіть ціле число від 1 до 100.",
+      tasks: k => [
+        modStar(k, 11),
+        modStar(k, 8),
+        modStar(k, 10),
+        modStar(k, 9)
       ]
     }
   ];
